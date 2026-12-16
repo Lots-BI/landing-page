@@ -29,9 +29,8 @@ const TESTIMONIALS = [
   {
     name: 'Edgar Haine',
     subtitle: 'Corretor de Imóveis',
-    // TODO: substituir pelo depoimento real do Edgar antes de subir para produção.
-    text: 'Coletando...',
     image: '/testimonials/edgar-haine.webp',
+    video: '/testimonials/edgar-haine.mp4',
   },
   {
     name: 'Fernanda Teixeira',
@@ -44,21 +43,32 @@ const TESTIMONIALS = [
 
 export function SocialProofSection() {
   const containerRef = useRef(null);
+  const videoRefs = useRef({});
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+
+  const pauseVideos = useCallback(() => {
+    Object.values(videoRefs.current).forEach((video) => {
+      if (!video) return;
+      video.pause();
+    });
+    setIsVideoPlaying(false);
+  }, []);
 
   const scrollToIndex = useCallback((index) => {
     const container = containerRef.current;
     if (!container) return;
     const clamped = ((index % TESTIMONIALS.length) + TESTIMONIALS.length) % TESTIMONIALS.length;
+    pauseVideos();
     container.scrollTo({ left: clamped * container.clientWidth, behavior: 'smooth' });
-  }, []);
+  }, [pauseVideos]);
 
   const goPrev = useCallback(() => scrollToIndex(activeIndex - 1), [activeIndex, scrollToIndex]);
   const goNext = useCallback(() => scrollToIndex(activeIndex + 1), [activeIndex, scrollToIndex]);
 
   useEffect(() => {
-    if (TESTIMONIALS.length < 2 || isHovered) return undefined;
+    if (TESTIMONIALS.length < 2 || isHovered || isVideoPlaying) return undefined;
     const interval = setInterval(() => {
       setActiveIndex((current) => {
         const next = (current + 1) % TESTIMONIALS.length;
@@ -67,7 +77,7 @@ export function SocialProofSection() {
       });
     }, 6000);
     return () => clearInterval(interval);
-  }, [isHovered, scrollToIndex]);
+  }, [isHovered, isVideoPlaying, scrollToIndex]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -88,6 +98,14 @@ export function SocialProofSection() {
       if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);
+
+  useEffect(() => {
+    Object.entries(videoRefs.current).forEach(([name, video]) => {
+      if (!video) return;
+      const index = TESTIMONIALS.findIndex((item) => item.name === name);
+      if (index !== activeIndex) video.pause();
+    });
+  }, [activeIndex]);
 
   return (
     <section
@@ -131,9 +149,33 @@ export function SocialProofSection() {
                   key={testimonial.name}
                   className="w-full shrink-0 snap-center px-1 text-center"
                 >
-                  <blockquote className="font-display text-2xl font-medium leading-snug text-foreground text-balance md:text-4xl">
-                    “{testimonial.text}”
-                  </blockquote>
+                  {testimonial.video ? (
+                    <div className="mx-auto w-full max-w-[260px] overflow-hidden rounded-2xl bg-black ring-1 ring-border md:max-w-[280px]">
+                      <video
+                        ref={(node) => {
+                          if (node) videoRefs.current[testimonial.name] = node;
+                          else delete videoRefs.current[testimonial.name];
+                        }}
+                        poster={testimonial.image}
+                        controls
+                        playsInline
+                        preload="none"
+                        aria-label={`Depoimento em vídeo de ${testimonial.name}`}
+                        width={404}
+                        height={720}
+                        className="aspect-[404/720] h-auto w-full object-cover"
+                        onPlay={() => setIsVideoPlaying(true)}
+                        onPause={() => setIsVideoPlaying(false)}
+                        onEnded={() => setIsVideoPlaying(false)}
+                      >
+                        <source src={testimonial.video} type="video/mp4" />
+                      </video>
+                    </div>
+                  ) : (
+                    <blockquote className="font-display text-2xl font-medium leading-snug text-foreground text-balance md:text-4xl">
+                      “{testimonial.text}”
+                    </blockquote>
+                  )}
                   <figcaption className="mt-8 flex items-center justify-center gap-4">
                     <img
                       src={testimonial.image}

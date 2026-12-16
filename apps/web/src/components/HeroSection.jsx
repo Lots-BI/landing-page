@@ -47,20 +47,13 @@ export function HeroSection() {
       className="relative z-10 flex flex-col overflow-hidden bg-transparent px-4 pb-10 pt-24 md:px-6 md:pb-14 md:pt-28"
     >
       <div className="container mx-auto max-w-4xl pt-2 md:pt-4">
-        <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-          Agência Lots · Gestão de mídia paga
-        </p>
-
         <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground text-balance sm:text-5xl md:text-6xl lg:text-[3.75rem]">
-          Tráfego pago com mente de{' '}
-          <span className="rgb-gradient-text">empresário</span>
+          Gestão de <span className="brand-purple">Mídia Paga</span>
         </h1>
 
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground text-balance sm:text-lg md:text-xl">
-          Não entro somente na conta de anúncios. Entro no seu negócio!
-          <br />
-          Preciso saber a etapa que ele está e quais são os gargalos que preciso otimizar antes de
-          subir qualquer campanha!
+          Incluso: Análise, Otimização, Dashboards, Relatório Semanal, Planilha, Landing Page, Design,
+          Edição de Vídeos, CRM Lots...
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center">
