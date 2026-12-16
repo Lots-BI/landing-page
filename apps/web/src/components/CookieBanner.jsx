@@ -33,6 +33,7 @@ const CookieBanner = () => {
 
   const handleAccept = () => {
     localStorage.setItem('cookieConsent', 'accepted');
+    window.dispatchEvent(new Event('lots-cookie-consent'));
     setIsExiting(true);
     setTimeout(() => setIsVisible(false), 400);
   };
@@ -70,8 +71,8 @@ const CookieBanner = () => {
               Sua privacidade é importante
             </h3>
             <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-              Nós usamos cookies para melhorar sua experiência, analisar o tráfego do site e personalizar o conteúdo. 
-              Ao continuar navegando, você concorda com a nossa{' '}
+              Usamos cookies essenciais e, somente com seu consentimento, cookies de análise e marketing.
+              Você pode rejeitar os cookies não essenciais. Consulte a{' '}
               <Link 
                 to="/privacy-policy" 
                 className="text-purple-300 hover:text-purple-200 hover:underline font-medium transition-colors whitespace-nowrap"

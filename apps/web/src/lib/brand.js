@@ -4,7 +4,7 @@ export const BRAND_NAME = 'Agência Lots';
 export const BRAND_PRODUCT = 'Lots BI';
 export const BRAND_TAGLINE = 'Gestão de tráfego pago';
 export const BRAND_DESCRIPTION =
-  'Agência Lots — Meta Ads e Google Ads com operação diária para gerar leads e vendas.';
+  'Operação completa de aquisição com estratégia, mídia paga, rastreamento, CRM, dados e otimização.';
 
 export const BRAND_COLORS = {
   purple: '#A855F7',
@@ -22,7 +22,7 @@ export const BRAND_ASSETS = {
   logoBi: '/brand/bi.webp',
   logoLots: '/brand/lots.png',
   favicon: '/favicon.png',
-  ogImage: 'https://lotsbi.leandromajr.com/og-image.png',
+  ogImage: 'https://leandromajr.com/og-image.png',
 };
 
 export function brandTitle(section) {

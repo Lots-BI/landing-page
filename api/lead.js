@@ -37,6 +37,7 @@ function validatePayload(body) {
   const instagram = trim(body?.instagram);
   const telefone = trim(body?.telefone);
   const mensagem = trim(body?.mensagem);
+  const external_id = trim(body?.external_id);
   const page_url = trim(body?.page_url);
   const utm_source = trim(body?.utm_source);
   const utm_campaign = trim(body?.utm_campaign);
@@ -68,6 +69,7 @@ function validatePayload(body) {
   if (instagram) payload.instagram = instagram;
   if (telefone) payload.telefone = telefone;
   if (mensagem) payload.mensagem = mensagem;
+  if (external_id) payload.external_id = external_id;
   if (page_url) payload.page_url = page_url;
   if (utm_source) payload.utm_source = utm_source;
   if (utm_campaign) payload.utm_campaign = utm_campaign;

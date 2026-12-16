@@ -12,7 +12,7 @@ export default function SEO({
 }) {
   const siteName = BRAND_NAME;
   const fullTitle = title ? `${title} | ${siteName}` : siteName;
-  const fullUrl = `https://lotsbi.com${url}`;
+  const fullUrl = url === '/' ? 'https://leandromajr.com/' : `https://leandromajr.com${url}`;
 
   return (
     <Helmet>

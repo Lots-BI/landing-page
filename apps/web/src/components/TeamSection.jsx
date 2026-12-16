@@ -3,7 +3,6 @@ import { AnimatedSection } from './AnimatedSection.jsx';
 import { FlowCtaButton } from './FlowCtaButton.jsx';
 import { useEditableContent } from '@/contexts/EditableContent.jsx';
 
-// TODO: substituir as bios (lorem ipsum) pelo texto real do Leandro e da Rafaela.
 const MEMBERS = [
   {
     name: 'Leandro',
@@ -11,7 +10,7 @@ const MEMBERS = [
     image: '/team/leandro-majr.webp',
     imageAlt: 'Leandro',
     objectPosition: 'object-[center_40%]',
-    bio: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+    bio: 'Responsável pela estratégia de mídia, análise de dados e estruturação das campanhas.',
   },
   {
     name: 'Rafaela',
@@ -19,7 +18,7 @@ const MEMBERS = [
     image: '/team/rafaela.webp',
     imageAlt: 'Rafaela',
     objectPosition: 'object-[center_42%]',
-    bio: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+    bio: 'Responsável pelos criativos e pela organização da comunicação visual da operação.',
   },
 ];
 
@@ -111,7 +110,7 @@ export default function TeamSection() {
 
         <AnimatedSection className="flex justify-center mt-12 md:mt-14">
           <FlowCtaButton id="cta-btn-equipe">
-            Quero minha operação Lots
+            Agendar diagnóstico estratégico
           </FlowCtaButton>
         </AnimatedSection>
       </div>

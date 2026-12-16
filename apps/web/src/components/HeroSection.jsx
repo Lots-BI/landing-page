@@ -48,12 +48,11 @@ export function HeroSection() {
     >
       <div className="container mx-auto max-w-4xl pt-2 md:pt-4">
         <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground text-balance sm:text-5xl md:text-6xl lg:text-[3.75rem]">
-          Gestão de <span className="brand-purple">Mídia Paga</span>
+          Gestão de tráfego pago com uma <span className="brand-purple">operação completa de aquisição</span>.
         </h1>
 
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground text-balance sm:text-lg md:text-xl">
-          Incluso: Análise, Otimização, Dashboards, Relatório Semanal, Planilha, Landing Page, Design,
-          Edição de Vídeos, CRM Lots...
+          Estratégia, campanhas, landing pages, rastreamento, CRM, análise e otimização conectados em uma única operação.
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center">
@@ -63,7 +62,7 @@ export function HeroSection() {
             onClick={scrollToFormulario}
             className="inline-flex min-h-[52px] items-center justify-center rounded-none bg-brand-gradient px-6 text-sm font-bold uppercase tracking-wide text-white shadow-md transition-[filter] hover:brightness-110"
           >
-            Quero uma proposta →
+            Agendar diagnóstico estratégico
           </button>
 
           <a

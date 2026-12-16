@@ -27,6 +27,7 @@ export async function saveLandingLead({
   telefone,
   mensagem,
   source,
+  external_id,
 }) {
   const utms = readStoredUtms();
 
@@ -43,6 +44,7 @@ export async function saveLandingLead({
       telefone,
       mensagem,
       source,
+      external_id,
       page_url: typeof window !== 'undefined' ? window.location.href : undefined,
       utm_source: utms.utm_source,
       utm_campaign: utms.utm_campaign,

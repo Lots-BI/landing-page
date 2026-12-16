@@ -4,7 +4,9 @@
 		<meta charset="UTF-8" />
 		<meta name="generator" content="Hostinger Horizons" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="description" content="A Lots opera tráfego, redes e página. Você acompanha cada real no painel Lots BI." />
+		<meta name="description" content="Operação completa de aquisição com estratégia, mídia paga, landing pages, rastreamento, CRM, dados e otimização." />
+		<meta name="robots" content="index, follow" />
+		<link rel="canonical" href="https://leandromajr.com/" />
 		<meta name="theme-color" content="#A855F7" />
 
 		<!-- Critical CSS: hero + LCP-friendly first paint -->
@@ -19,23 +21,35 @@
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 		
 		<!-- Open Graph Meta Tags for Social Sharing -->
-		<meta property="og:title" content="Agência de Marketing digital | Agência Lots">
-		<meta property="og:description" content="A Lots opera tráfego, redes e página. Você acompanha cada real no painel Lots BI.">
+		<meta property="og:title" content="Gestão de tráfego pago | Agência Lots">
+		<meta property="og:description" content="Operação completa de aquisição com estratégia, mídia paga, landing pages, rastreamento, CRM, dados e otimização.">
 		<meta property="og:image" content="https://lotsbi.leandromajr.com/og-image.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
 		<meta property="og:image:type" content="image/png">
 		<meta property="og:type" content="website">
+		<meta property="og:url" content="https://leandromajr.com/">
 		
 		<!-- Twitter Card Meta Tags -->
 		<meta name="twitter:card" content="summary_large_image">
-		<meta name="twitter:title" content="Agência de Marketing digital | Agência Lots">
-		<meta name="twitter:description" content="A Lots opera tráfego, redes e página. Você acompanha cada real no painel Lots BI.">
+		<meta name="twitter:title" content="Gestão de tráfego pago | Agência Lots">
+		<meta name="twitter:description" content="Operação completa de aquisição com estratégia, mídia paga, landing pages, rastreamento, CRM, dados e otimização.">
 		<meta name="twitter:image" content="https://lotsbi.leandromajr.com/og-image.png">
 		
 		<link rel="dns-prefetch" href="https://www.googletagmanager.com" />
 		
-		<title>Agência de Marketing digital | Agência Lots</title>
+		<title>Gestão de tráfego pago | Agência Lots</title>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "ProfessionalService",
+				"name": "Agência Lots",
+				"url": "https://leandromajr.com",
+				"logo": "https://lotsbi.leandromajr.com/og-image.png",
+				"description": "Operação completa de aquisição com estratégia, mídia paga, landing pages, rastreamento, CRM, dados e otimização.",
+				"areaServed": "BR"
+			}
+		</script>
 
 		<!--
 		  GTM: load only after first user interaction OR very late fallback.
@@ -46,8 +60,12 @@
 			window.dataLayer = window.dataLayer || [];
 			(function () {
 				var loaded = false;
+				var consent = '';
+				try { consent = localStorage.getItem('cookieConsent') || ''; } catch (e) {}
 				function loadGtm() {
-					if (loaded) return;
+					var currentConsent = consent;
+					try { currentConsent = localStorage.getItem('cookieConsent') || currentConsent; } catch (e) {}
+					if (loaded || currentConsent !== 'accepted') return;
 					loaded = true;
 					(['scroll', 'pointerdown', 'keydown', 'touchstart']).forEach(function (evt) {
 						window.removeEventListener(evt, onInteract, { capture: true });
@@ -67,6 +85,7 @@
 				function onInteract() {
 					loadGtm();
 				}
+				window.addEventListener('lots-cookie-consent', loadGtm);
 				(['scroll', 'pointerdown', 'keydown', 'touchstart']).forEach(function (evt) {
 					window.addEventListener(evt, onInteract, { once: true, passive: true, capture: true });
 				});

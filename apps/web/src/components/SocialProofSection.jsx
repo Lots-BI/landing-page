@@ -5,28 +5,6 @@ import { AnimatedSection } from '@/components/AnimatedSection.jsx';
 
 const TESTIMONIALS = [
   {
-    name: 'Antena',
-    subtitle: 'Imobiliária',
-    // TODO: substituir pelo depoimento real da Antena antes de subir para produção.
-    text: 'Coletando...',
-    image: '/testimonials/antena.webp',
-  },
-  {
-    name: 'Rafa Teo',
-    subtitle: 'Corretor',
-    // TODO: restaurar o depoimento real do Rafa Teo antes de subir para produção.
-    // Texto original: 'O que mais me motiva a continuar com a Lots, é a qualidade dos leads que chegam ao meu CRM!'
-    text: 'Coletando...',
-    image: '/testimonials/rafa-teo.webp',
-  },
-  {
-    name: 'Leandro Mellado',
-    subtitle: 'Corretor de Imóveis',
-    // TODO: substituir pelo depoimento real do Leandro Mellado antes de subir para produção.
-    text: 'Coletando...',
-    image: '/testimonials/leandro-mellado.webp',
-  },
-  {
     name: 'Edgar Haine',
     subtitle: 'Corretor de Imóveis',
     image: '/testimonials/edgar-haine.webp',
@@ -35,8 +13,8 @@ const TESTIMONIALS = [
   {
     name: 'Fernanda Teixeira',
     subtitle: 'Psicóloga',
-    // TODO: substituir pelo depoimento real da Fernanda antes de subir para produção.
-    text: 'Coletando...',
+    text:
+      'O trabalho do Leandro vai além da gestão de tráfego. Ele analisou gastos da minha clínica e criou uma solução que eliminou uma ferramenta paga.',
     image: '/testimonials/fernanda-teixeira.webp',
   },
 ];
@@ -113,6 +91,14 @@ export function SocialProofSection() {
       className="cv-auto relative z-10 scroll-mt-24 py-16 md:scroll-mt-28 md:py-24"
     >
       <div className="container mx-auto px-4 md:px-6">
+        <AnimatedSection className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-[#7E22CE]">
+            Depoimentos
+          </p>
+          <h2 className="font-display text-3xl font-black text-[#2C2E3B] text-balance md:text-5xl">
+            Experiências reais com a operação Lots
+          </h2>
+        </AnimatedSection>
         <AnimatedSection>
           <div
             className="group relative mx-auto max-w-3xl"
@@ -221,7 +207,7 @@ export function SocialProofSection() {
 
         <AnimatedSection className="mt-10 flex justify-center">
           <FlowCtaButton id="cta-btn-resultados">
-            Quero leads assim
+            Agendar diagnóstico estratégico
           </FlowCtaButton>
         </AnimatedSection>
       </div>

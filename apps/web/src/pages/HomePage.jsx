@@ -1,20 +1,17 @@
-import React, { Suspense, lazy, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import SEO from '@/components/SEO.jsx';
-import { DeferredMount } from '@/components/DeferredMount.jsx';
 import { SalesLeadForm } from '@/components/SalesLeadForm.jsx';
 import { SocialProofSection } from '@/components/SocialProofSection.jsx';
-import { ServicesGridSection } from '@/components/ServicesGridSection.jsx';
+import TeamSection from '@/components/TeamSection.jsx';
 import { HeroSection } from '@/components/HeroSection.jsx';
 import FloatingWhatsAppButton from '@/components/FloatingWhatsAppButton.jsx';
 import { useUTMs } from '@/hooks/useUTMs.js';
 
-const NossoMetodoSection = lazy(() => import('@/components/NossoMetodoSection.jsx'));
-const TeamSection = lazy(() => import('@/components/TeamSection.jsx'));
-
-const SectionFallback = () => (
-  <div className="py-16" aria-hidden="true" />
-);
+import { ProblemSection, OperationSection, CaoSection } from '@/components/landing/OperationSections.jsx';
+import { ImplementationJourney } from '@/components/landing/ImplementationJourney.jsx';
+import { LotsBiSection, CrmLeadsSection } from '@/components/landing/LotsBiCrmSection.jsx';
+import { FaqSection, FinalCtaSection } from '@/components/landing/FaqAndCta.jsx';
 
 function MobileCtaBar() {
   const [hidden, setHidden] = useState(false);
@@ -39,21 +36,9 @@ function MobileCtaBar() {
         onClick={() => document.getElementById('formulario')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
         className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-brand-gradient text-sm font-semibold text-white"
       >
-        Falar com a Lots
+        Agendar diagnóstico estratégico
       </button>
     </div>
-  );
-}
-
-function LazyBlock({ children, height = 400, id }) {
-  return (
-    <DeferredMount
-      id={id}
-      placeholderHeight={height}
-      className={id ? 'scroll-mt-24 md:scroll-mt-28' : undefined}
-    >
-      <Suspense fallback={<SectionFallback />}>{children}</Suspense>
-    </DeferredMount>
   );
 }
 
@@ -116,32 +101,26 @@ export default function HomePage() {
     <div className="min-h-screen relative bg-transparent">
       <SEO
         title="Gestão de tráfego pago"
-        description="Agência Lots — gestão de Meta Ads e Google Ads com operação diária para gerar leads e vendas."
+        description="Operação completa de aquisição com estratégia, mídia paga, landing pages, rastreamento, CRM, dados e otimização."
         url="/"
       />
 
       <HeroSection />
-
-      <div className="theme-light relative z-10 bg-white text-foreground">
-        <SocialProofSection />
-      </div>
-
-      <LazyBlock id="metodo" height={640}>
-        <NossoMetodoSection />
-      </LazyBlock>
-
-      <div className="theme-light relative z-10 bg-white text-foreground">
-        <ServicesGridSection />
-
-        <LazyBlock id="equipe" height={560}>
-          <TeamSection />
-        </LazyBlock>
-      </div>
+      <ProblemSection />
+      <OperationSection />
+      <CaoSection />
+      <ImplementationJourney />
+      <LotsBiSection />
+      <CrmLeadsSection />
+      <div className="theme-light relative z-10 bg-white text-foreground"><SocialProofSection /></div>
+      <div className="theme-light relative z-10 bg-white text-foreground"><TeamSection /></div>
+      <FaqSection />
+      <FinalCtaSection />
 
       <section id="formulario" className="relative z-10 scroll-mt-24 bg-transparent py-16 md:scroll-mt-28 md:py-24">
         <div className="container mx-auto mb-10 max-w-2xl px-4 text-center md:mb-14 md:px-6">
           <h2 className="font-display text-3xl font-black text-foreground text-balance md:text-5xl">
-            Pronto para escalar seu tráfego pago com a Lots?
+            Vamos estruturar sua aquisição de clientes?
           </h2>
         </div>
 
